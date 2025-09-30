@@ -1,0 +1,23 @@
+image: python:3.8
+
+stages:
+  - build
+
+variables:
+  GRAPH_PATH: "./graphs/montreal.graphml"
+  EULERIZED_GRAPH_PATH: "./graphs/montreal_eulerized.graphml"
+  QUARTIER: "Verdun"
+
+
+
+before_script:
+  - python -m pip install --upgrade pip
+  - python -m pip install -r requirements.txt
+
+build:
+  stage: build
+  script:
+    - python drone.py
+  artifacts:
+    paths:
+      - graphs/
